@@ -1,6 +1,6 @@
 ![GitHub repo size](https://img.shields.io/github/repo-size/shiveshc/NIDDL)
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/shiveshc/NIDDL)
-![Python version](https://img.shields.io/badge/python-v3.5-blue)
+![Python version](https://img.shields.io/badge/python-3.12-blue)
 ![visitors](https://visitor-badge.glitch.me/badge?page_id=shiveshc.NIDDL&left_color=green&right_color=red)
 ![GitHub](https://img.shields.io/github/license/shiveshc/NIDDL)
 ![Suggestions](https://img.shields.io/badge/suggestions-welcome-green)
@@ -12,9 +12,9 @@
 # NIDDL - Neuro Imaging Denoising Via Deep Learning
 Deep denoising pushes the limit of functional data acquisition by recovering high SNR calcium traces from low SNR videos acquired using low laser power or smaller exposure time. Thus deep denoising enables faster and longer volumetric recordings. For more details, please check our [paper](https://www.nature.com/articles/s41467-022-32886-w).
 
-1. Download using `git clone -b pytorch https://github.com/shiveshc/NIDDL.git`
-2. Much easier to install and use (checkout `example.ipynb`).
-3. Denoise in Napari by running `napari_niddl.py`
+1. [Install NIDDL with uv](#installation).
+2. Train or run inference with [`example.ipynb`](example.ipynb).
+3. Denoise interactively with the [Napari viewer](#napari).
 
 If you find our work useful, please cite
 ```
@@ -37,53 +37,37 @@ Chaudhary, S., Moon, S. & Lu, H. Fast, efficient, and accurate neuro-imaging den
 4. [Denoise calcium activity recordings](#denoise-calcium-activity-recordings)
 
 # Installation
-Installation steps tested for Linux and Python 3.9
 
-### 1. Download pytorch version of NIDDL repository
-Clone pytorch branch of repository using `git clone -b pytorch https://github.com/shiveshc/NIDDL.git`.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run this from the repository root.
 
-### 2. Setting up env and installing dependencies
-Open command line terminal as administrator and navigate to cloned repository path using `cd ~/NIDDL`.
+```sh
+uv sync --locked
+```
 
-Next run following commands - 
-1. `conda env create -f environment.yml`
-2. `conda activate niddl-env`
+uv uses Python 3.12 by default and installs the locked dependencies in `.venv`. Run the command-line scripts with `uv run python train.py --help` or `uv run python inference.py --help`.
 
-Installation should take ~10 minutes.
+### Napari
 
-#### Troubleshooting
-`environment.yml` has been tested on Linux. Installation on MacOS or Windows may throw errors. In this case you can try following -
-1. Try using `environment_macos.yml` for macos.
+```sh
+uv run --locked --extra napari python napari_niddl.py
+```
 
-Or
+In the **NIDDL Denoise** widget, select a noisy image, a trained model run folder, and optionally a high-SNR reference image. Set **DataType**, then click **Denoise**.
 
-1. `cd ~/NIDDL`
-2. `conda create -n niddl-env python=3.9`
-3. `conda activate niddl-env`
-4. `pip install ipykernel`
-5. `jupyter notebook`
-6. Run 1st cell in `example.ipynb`, manually install required libraries using `pip install <lib>`
+### Notebook
 
-### 3. Usage
-#### Napari
-Try denoising in Napari
-1. `cd ~/NIDDL`
-2. `conda activate niddl-env`
-3. `python napari_niddl.py`
-4. Denoise NIDDL widget should be visible in napari viewer
-5. Set `noisy_img_path` image and corresponding high SNR `gt_image_path` (optional) in the widget.
-6. Set `DataType` approprately (corresponding models will be used to denoise images)
-7. Click `Denoise`
+```sh
+uv run --locked --extra notebooks jupyter notebook
+```
 
-#### Notebook
-1. Create jupyter kernel in `niddl-env` using `jupyter notebook`
-2. Follow instructions in `example.ipynb`
+Open [`example.ipynb`](example.ipynb) or [`generate_synthetic_data.ipynb`](generate_synthetic_data.ipynb) and select the **Python 3 (ipykernel)** kernel. Use `uv sync --locked --all-extras` to install both workflows into the same environment.
     
 # Additional system requirements
-Model training using GPUs is much faster and thus preferred. To be able to use GPUs, suitable NVIDIA drivers and CUDA libraries must be installed. Please make sure your CUDA versions are compatible with Pytorch 2.0.1.
+
+Training and inference use CUDA when PyTorch detects a compatible NVIDIA GPU, and use the CPU otherwise. For GPU training on Linux, use an NVIDIA driver compatible with the CUDA runtime in the locked PyTorch build. See the [uv guide to PyTorch](https://docs.astral.sh/uv/guides/integration/pytorch/).
 
 # Train on new dataset
-1. Create jupyter kernel within `niddl-env`.
+1. Start Jupyter using the [notebook instructions](#notebook).
 2. Follow instructions in `example.ipynb`.
 
 3. Structure of training data folder should be organised as below -

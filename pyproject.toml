@@ -1,0 +1,31 @@
+[project]
+name = "niddl"
+version = "0.1.0"
+description = "Neuro Imaging Denoising Via Deep Learning"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "imagecodecs",
+    "matplotlib",
+    "numpy",
+    "opencv-python-headless<5",
+    "tifffile",
+    "torch",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+napari = [
+    "magicgui",
+    "napari[pyqt6]",
+]
+notebooks = [
+    "ipykernel",
+    "notebook",
+    "pandas",
+    "scipy",
+    "torchsummary",
+]
+
+[tool.uv]
+package = false
