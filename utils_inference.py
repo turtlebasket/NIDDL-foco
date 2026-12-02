@@ -70,10 +70,9 @@ def load_data_indiv_imgs(img, max_proj):
 
     curr_img_path, curr_img_name = os.path.split(img)
     curr_img = tifffile.imread(img)
-    # curr_img = cv2.imread(img, -1)
-    if max_proj == 1:
-        if len(curr_img.shape) == 3:
-            curr_img = np.amax(curr_img, axis= 0, keepdims= True)
+    if curr_img.ndim == 3:
+        # TIFF stacks come in ZYX. The CNN input helper takes YXZ.
+        curr_img = curr_img.max(axis=0) if max_proj else np.moveaxis(curr_img, 0, -1)
     all_noisy_data.append(curr_img)
     all_img_name.append(curr_img_name)
     all_img_path.append(curr_img_path)

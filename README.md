@@ -14,7 +14,7 @@ Deep denoising pushes the limit of functional data acquisition by recovering hig
 
 1. [Install NIDDL with uv](#installation).
 2. Train or run inference with [`example.ipynb`](example.ipynb).
-3. Denoise interactively with the [Napari viewer](#napari).
+3. Denoise interactively with the [Vizi plugin](#vizi-plugin).
 
 If you find our work useful, please cite
 ```
@@ -46,13 +46,19 @@ uv sync --locked
 
 uv uses Python 3.12 by default and installs the locked dependencies in `.venv`. Run the command-line scripts with `uv run python train.py --help` or `uv run python inference.py --help`.
 
-### Napari
+### Vizi plugin
+
+From the repository root, install the plugin dependencies and link the checkout into Vizi's plugin directory.
 
 ```sh
-uv run --locked --extra napari python napari_niddl.py
+uv sync --locked --extra vizi
+mkdir -p ~/.vizi/plugins
+ln -s "$PWD" ~/.vizi/plugins/niddl
 ```
 
-In the **NIDDL Denoise** widget, select a noisy image, a trained model run folder, and optionally a high-SNR reference image. Set **DataType**, then click **Denoise**.
+Restart Vizi and open **Tools → NIDDL Denoise**. Select a noisy TIFF and optionally a high-SNR reference TIFF. **Load Images** adds both to the panel. Use the layer checkboxes to view them. **Denoise** adds the result and saves the TIFF output beside the input in `pred_<filename>`.
+
+Select a trained run folder containing `model_weights.pt` and `model_config.pickle`. To use the [authors’ Hourglass model](https://github.com/shiveshc/NIDDL/tree/3592ae7b3c3d5bf98f937c677ff3b117826e0e8d/test_runs/run_hourglass_wres_l1_mp1_m2D_d1_1_0) by default, place those files in `test_runs/run_hourglass_wres_l1_mp1_m2D_d1_1_0/` and leave the model field blank. **DataType** describes the image. The run folder determines which model is used.
 
 ### Notebook
 

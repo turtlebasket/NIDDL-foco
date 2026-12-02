@@ -1,6 +1,8 @@
 # old stuff from original
 data/
 test_runs/
+model_weights.pt
+model_config.pickle
 sample_runs/
 slurm_jobs/
 

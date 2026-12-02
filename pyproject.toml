@@ -5,6 +5,7 @@ description = "Neuro Imaging Denoising Via Deep Learning"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "filelock",
     "imagecodecs",
     "matplotlib",
     "numpy",
@@ -15,16 +16,15 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-napari = [
-    "magicgui",
-    "napari[pyqt6]",
-]
 notebooks = [
     "ipykernel",
     "notebook",
     "pandas",
     "scipy",
     "torchsummary",
+]
+vizi = [
+    "vizi-plugin-sdk @ https://github.com/focolab/vizi-plugin-sdk/releases/download/v1.0.1/vizi_plugin_sdk-1.0.1-py3-none-any.whl",
 ]
 
 [tool.uv]

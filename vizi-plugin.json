@@ -1,0 +1,95 @@
+{
+  "manifest_version": 1,
+  "id": "org.focolab.niddl",
+  "name": "NIDDL Denoise",
+  "version": "0.1.0",
+  "engines": { "vizi": "1.0" },
+  "min_vizi": "1.0.0",
+  "sdk_version": "1.0.1",
+  "entry": { "command": [".venv/bin/python", "vizi_niddl.py"] },
+  "contributions": {
+    "commands": [
+      { "id": "set-noisy", "title": "Set noisy image path", "menu": null },
+      { "id": "browse-noisy", "title": "Browse for noisy image", "menu": null },
+      { "id": "set-reference", "title": "Set reference image path", "menu": null },
+      { "id": "browse-reference", "title": "Browse for reference image", "menu": null },
+      { "id": "set-model", "title": "Set model run folder", "menu": null },
+      { "id": "browse-model", "title": "Browse for model run folder", "menu": null },
+      { "id": "set-datatype", "title": "Set data type", "menu": null },
+      { "id": "load-images", "title": "Load Images", "menu": null },
+      { "id": "denoise-image", "title": "Denoise", "menu": null },
+      { "id": "layer-visibility", "title": "Set layer visibility", "menu": null },
+      { "id": "set-slice", "title": "Select slice", "menu": null },
+      { "id": "previous-slice", "title": "Show previous slice", "menu": null },
+      { "id": "next-slice", "title": "Show next slice", "menu": null }
+    ],
+    "panels": [
+      {
+        "id": "denoise",
+        "title": "NIDDL Denoise",
+        "menu_label": "NIDDL Denoise",
+        "root": {
+          "kind": "column",
+          "id": "root",
+          "children": [
+            { "kind": "label", "id": "label-noisy", "text": "Noisy image" },
+            {
+              "kind": "row", "id": "path-noisy", "children": [
+                { "kind": "line_edit", "id": "noisy", "command": "set-noisy" },
+                { "kind": "button", "id": "pick-noisy", "text": "Browse…", "command": "browse-noisy" }
+              ]
+            },
+            { "kind": "label", "id": "label-reference", "text": "Reference image (optional)" },
+            {
+              "kind": "row", "id": "path-reference", "children": [
+                { "kind": "line_edit", "id": "reference", "command": "set-reference" },
+                { "kind": "button", "id": "pick-reference", "text": "Browse…", "command": "browse-reference" }
+              ]
+            },
+            { "kind": "label", "id": "label-model", "text": "Trained model run (optional)" },
+            {
+              "kind": "row", "id": "path-model", "children": [
+                { "kind": "line_edit", "id": "model", "placeholder": "Default model", "command": "set-model" },
+                { "kind": "button", "id": "pick-model", "text": "Browse…", "command": "browse-model" }
+              ]
+            },
+            {
+              "kind": "row", "id": "type-row", "children": [
+                { "kind": "label", "id": "label-datatype", "text": "DataType" },
+                {
+                  "kind": "dropdown", "id": "datatype", "command": "set-datatype",
+                  "options": ["WholeBrain", "VentralCord", "Neurite", "Synthetic"],
+                  "value": "WholeBrain"
+                }
+              ]
+            },
+            {
+              "kind": "row", "id": "actions", "children": [
+                { "kind": "button", "id": "load", "text": "Load Images", "command": "load-images" },
+                { "kind": "button", "id": "denoise", "text": "Denoise", "command": "denoise-image" }
+              ]
+            },
+            { "kind": "label", "id": "status", "text": "" },
+            {
+              "kind": "list", "id": "layers", "max_rows": 256, "visible_rows": 3,
+              "row": [
+                { "kind": "checkbox", "id": "layer_visible", "command": "layer-visibility" },
+                { "kind": "label", "id": "layer_name", "text": "" }
+              ]
+            },
+            {
+              "kind": "row", "id": "slices", "children": [
+                { "kind": "button", "id": "previous", "text": "Previous", "command": "previous-slice" },
+                { "kind": "label", "id": "label-slice", "text": "Slice" },
+                { "kind": "line_edit", "id": "slice", "value": "1", "command": "set-slice" },
+                { "kind": "label", "id": "slice_count", "text": "" },
+                { "kind": "button", "id": "next", "text": "Next", "command": "next-slice" }
+              ]
+            },
+            { "kind": "image", "id": "preview" }
+          ]
+        }
+      }
+    ]
+  }
+}
